@@ -98,3 +98,44 @@
 .glimpse-backdrop{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
 :root[data-theme='light'] .float-chip{color:#fff}
 @media(prefers-reduced-motion:reduce){.project,.service,.cert,.post,.skill,.button,.social-label{transition:none}}
+
+
+/* Floating rounded glass header + refined social links */
+.app>.nav{
+  position:sticky;top:14px;z-index:100;
+  width:100%;height:76px;margin:14px auto 0;padding:0 24px;
+  border:1px solid rgba(255,255,255,.19);border-radius:24px;
+  background:linear-gradient(120deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 55%),rgba(14,16,28,.76);
+  box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+}
+:root[data-theme='light'] .app>.nav{
+  background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(255,255,255,.62)),rgba(245,247,255,.82);
+  border-color:rgba(255,255,255,.92);box-shadow:0 16px 42px rgba(40,50,70,.12),inset 0 1px 0 #fff;
+}
+.app>.nav .navlinks{gap:clamp(14px,2vw,27px)}
+.app>.nav .navlinks a{white-space:nowrap;transition:color .2s ease,opacity .2s ease}
+.app>.nav .navlinks a:hover{color:var(--text)}
+.socials{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:30px}
+.social-label{
+  min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:7px 13px 7px 7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  color:var(--text);font-size:12px;font-weight:600;letter-spacing:.15px;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.025)),rgba(255,255,255,.035);
+  box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%);
+}
+.social-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.15)}
+.social-external{opacity:.55;margin-left:1px}
+.social-label:hover{color:var(--text);border-color:rgba(160,174,255,.52);background:linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.055)),rgba(90,100,170,.12)}
+.social-label:focus-visible{outline:2px solid #aebcff;outline-offset:4px}
+:root[data-theme='light'] .social-label{color:#202435;border-color:rgba(70,80,110,.18);background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(240,243,255,.66));box-shadow:0 8px 24px rgba(40,50,70,.10),inset 0 1px 0 #fff}
+:root[data-theme='light'] .social-icon{background:rgba(40,50,80,.07);border-color:rgba(40,50,80,.12)}
+@media(max-width:800px){
+  .app>.nav{top:10px;margin-top:10px;height:66px;padding:0 17px;border-radius:20px}
+  .app>.nav .navlinks{top:74px;left:0;right:0;padding:18px;border:1px solid var(--glass-edge);border-radius:20px;background:rgba(12,14,25,.94);box-shadow:0 20px 45px rgba(0,0,0,.28);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  :root[data-theme='light'] .app>.nav .navlinks{background:rgba(250,251,255,.97)}
+  .socials{gap:9px;margin-top:25px}
+  .social-label{min-height:40px;padding-right:11px;font-size:11px}
+}
+@media(max-width:380px){.socials{gap:7px}.social-label{gap:6px;padding:6px 9px 6px 6px}.social-icon{width:25px;height:25px}}
