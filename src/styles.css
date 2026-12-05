@@ -70,3 +70,31 @@
 @keyframes glow-breathe{from{opacity:.55;scale:.92}to{opacity:1;scale:1.08}}
 @media(max-width:800px){.hero-3d{min-height:370px;perspective:800px}.scene-glow{width:290px;height:290px}.orbit-one{width:300px;height:130px}.orbit-two{width:280px;height:210px}.orbit-three{width:230px;height:280px}.core-3d{width:145px;height:145px}.core-face{border-radius:26px}.core-face:before{border-radius:19px}.core-face span{font-size:52px}.float-chip{padding:8px 10px;font-size:8px}.chip-react{left:0}.chip-python{right:0}.chip-ai{left:0}.chip-db{right:0}.scene-caption{font-size:7px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.scene-glow,.orbit,.core-3d,.float-chip{animation:none}}
+
+
+/* Liquid glass interface */
+:root{--glass-fill:rgba(255,255,255,.055);--glass-edge:rgba(255,255,255,.16);--glass-shine:rgba(255,255,255,.24);--glass-shadow:0 18px 55px rgba(0,0,0,.18)}
+:root[data-theme='light']{--glass-fill:rgba(255,255,255,.62);--glass-edge:rgba(255,255,255,.82);--glass-shine:rgba(255,255,255,.95);--glass-shadow:0 18px 55px rgba(32,42,62,.10)}
+.nav{background:color-mix(in srgb,var(--bg) 68%,transparent);border:1px solid var(--glass-edge);border-top:0;border-radius:0 0 22px 22px;box-shadow:var(--glass-shadow);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);padding-inline:20px}
+.project,.service,.skill,.stat,.cert,.post,.now-building-card,.contact-form,.glimpse-modal,.market-grid,.timeline>div,.cert-feature,.hero-copy .button,.contact .button,.social-label{
+  background:linear-gradient(145deg,var(--glass-shine),transparent 42%),var(--glass-fill);
+  border:1px solid var(--glass-edge);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:blur(22px) saturate(155%);
+  -webkit-backdrop-filter:blur(22px) saturate(155%);
+}
+.project,.service,.cert,.post,.stat,.skill,.social-label,.button{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.project:hover,.service:hover,.cert:hover,.post:hover,.skill:hover{transform:translateY(-5px);border-color:rgba(160,174,255,.42);box-shadow:0 24px 65px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.25)}
+.now-building-card,.cert-feature,.contact-form,.glimpse-modal{border-radius:26px;overflow:hidden}
+.project,.service,.cert,.post,.stat,.skill{border-radius:18px}
+.skill{padding:16px 18px}
+.stat{padding:20px;border-radius:18px}
+.contact-form{padding:22px;border-radius:22px}
+.contact-form input,.contact-form textarea{background:rgba(255,255,255,.045);border:1px solid var(--glass-edge);border-radius:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.button{border-radius:999px}
+.button:hover,.social-label:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.3)}
+.float-chip{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(20,24,50,.42));border-color:rgba(255,255,255,.28);box-shadow:0 18px 45px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%)}
+.core-face{background:linear-gradient(145deg,rgba(180,190,255,.58),rgba(55,63,128,.7) 52%,rgba(18,24,54,.82));border-color:rgba(255,255,255,.58);backdrop-filter:blur(18px)}
+.glimpse-backdrop{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+:root[data-theme='light'] .float-chip{color:#fff}
+@media(prefers-reduced-motion:reduce){.project,.service,.cert,.post,.skill,.button,.social-label{transition:none}}
